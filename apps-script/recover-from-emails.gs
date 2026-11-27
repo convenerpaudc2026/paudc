@@ -6,7 +6,8 @@
  * while signed in as the account that receives ADMIN_EMAIL notifications.
  *
  * It reads every "[PAUDC 2026] New … Submission" email received after the
- * newest row in Sheet1 and writes them, oldest first, to a "Recovered" tab in
+ * newest row in Sheet1 (and, if the live script now writes to another tab,
+ * before that tab's first row) and writes them, oldest first, to a "Recovered" tab in
  * Sheet1's column layout, plus the Gmail message ID. It is safe to run again:
  * messages already in the Recovered tab are skipped, and so are the website
  * test submissions named "TEST - please delete …".
@@ -22,7 +23,18 @@ function recoverFromEmails() {
       if (r[0] instanceof Date && r[0] > lastSaved) lastSaved = r[0];
     });
   }
-  console.log("Recovering notification emails received after " + lastSaved);
+  // ...and before the first row of the tab the live script now writes to
+  // (SHEET_NAME), so submissions saved there aren't recovered twice.
+  let resumed = null;
+  const liveName = typeof SHEET_NAME === "string" ? SHEET_NAME : "Sheet1";
+  const live = liveName !== "Sheet1" ? ss.getSheetByName(liveName) : null;
+  if (live && live.getLastRow() > 1) {
+    live.getRange(2, 1, live.getLastRow() - 1, 1).getValues().forEach(function (r) {
+      if (r[0] instanceof Date && (!resumed || r[0] < resumed)) resumed = r[0];
+    });
+  }
+  console.log("Recovering notification emails received after " + lastSaved
+    + (resumed ? " and before " + resumed + " (when \"" + liveName + "\" started receiving rows)" : ""));
 
   let out = ss.getSheetByName("Recovered");
   if (!out) {
@@ -50,7 +62,7 @@ function recoverFromEmails() {
     GmailApp.getMessagesForThreads(threads).forEach(function (messages) {
       messages.forEach(function (m) {
         if (!/^\[PAUDC 2026\] New .+ Submission$/.test(m.getSubject())) return;
-        if (m.getDate() <= lastSaved || done[m.getId()]) { skipped++; return; }
+        if (m.getDate() <= lastSaved || (resumed && m.getDate() >= resumed) || done[m.getId()]) { skipped++; return; }
         const d = parseAdminEmail_(m.getPlainBody());
         if (!d || /^TEST - please delete/.test(d.name)) { skipped++; return; }
         done[m.getId()] = true;

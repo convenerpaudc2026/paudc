@@ -36,10 +36,7 @@ const SPEAKERS: Speaker[] = [
         name: 'Bàbá Ayé',
         role: 'Trade unionist & Pan-Africanist',
         photo: '/speakers/baba-aye.jpg',
-        photoCredit: {
-            label: 'Public Services International',
-            href: 'https://publicservices.international/contacts/baba-aye?id=72',
-        },
+        photoCredit: { label: 'Forge', href: 'https://forgeorganizing.org/author/baba-aye/' },
         bio: [
             'Bàbá Ayé is a trade unionist, revolutionary Pan-Africanist and chair of the editorial board of the Socialist Workers League. Over the last forty years, he has served at different times as PRO of the National Association of Nigerian Students, President of the League of Black Nationalists (LBN), Lagos State Secretary of the Pan-African Youth Congress (PAYCO), Deputy National Secretary of the Labour Party, National Convener of the United Action for Democracy (UAD) and is currently a leading member of the African Action Congress.',
             'Bàbá is a founding member of the Global African Workers’ Institute (GAWI) and a contributing editor of the Review of African Political Economy (ROAPE). He is a senior policy officer of a global trade union federation based in Geneva, where he is also co-president of the Geneva Global Health Hub (G2H2).',

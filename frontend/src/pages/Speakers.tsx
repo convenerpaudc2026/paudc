@@ -169,13 +169,12 @@ function SpeakersSlider() {
             setApi={setApi}
             opts={{ align: 'start', loop: true, slidesToScroll: 'auto' }}
             aria-label="Civic Panel speakers"
-            className="max-w-5xl mx-auto"
+            className="max-w-3xl mx-auto"
         >
             <CarouselContent>
                 {SPEAKERS.map((speaker, i) => (
                     <CarouselItem
                         key={speaker.name}
-                        className="md:basis-1/2"
                         aria-label={`${i + 1} of ${SPEAKERS.length}: ${speaker.name}`}
                     >
                         <SpeakerCard speaker={speaker} />

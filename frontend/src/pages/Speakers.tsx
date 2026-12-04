@@ -79,6 +79,19 @@ const SPEAKERS: Speaker[] = [
             'A leading voice of the movement, he argues that the time for Africans to organise is now, and describes the PAFM’s political strategy as a modernised version of Marcus Garvey’s. He has carried the federalist case to audiences across Africa and the diaspora, from Pan African Daily TV to radio in the United States.',
         ],
     },
+    {
+        name: 'Hauwa Mustapha',
+        role: 'Convener, Movement for the Transformation of Nigeria (MOT!ON)',
+        photo: '/speakers/hauwa-mustapha.jpg',
+        photoCredit: {
+            label: 'Nairametrics',
+            href: 'https://nairametrics.com/2024/07/14/nairametrics-2024-q3-outlook-why-macro-economic-trends-are-yet-to-show-positive-signs-in-nigeria-hauwa-mustapha',
+        },
+        bio: [
+            'Hauwa Mustapha is a feminist, trade unionist and development practitioner, and Convener of the Movement for the Transformation of Nigeria (MOT!ON), a coalition of more than 70 civil society organisations launched with ActionAid Nigeria to tackle poverty and hunger and hold those in power to account. Under her leadership, MOT!ON has campaigned for credible elections and electoral reform, a pro-poor national budget, job creation, wider school feeding and cash-transfer programmes, and the protection of civic space and the right to peaceful protest.',
+            'A development economist, she has worked as a senior research officer and development policy analyst at the Nigeria Labour Congress, where she served as secretary of its committee on the country’s socio-economic challenges. She has also spoken on the past and future of Nigeria’s feminist movement, including on the Africa Is a Country podcast.',
+        ],
+    },
 ];
 
 /** First and last initials, ignoring honorifics such as "Prof." */
@@ -204,7 +217,7 @@ export default function Speakers() {
         <div className="min-h-screen bg-white">
             <SEO
                 title="Speakers"
-                description="Voices of a Continent: Rethinking Pan-Africanism for a New Generation — the PAUDC 2026 Civic Panel on 15 December 2026 at Veritas University, Abuja, with Bàbá Ayé, Siphiwe Ka Baleka, Dike Chukwumerije and Prof. Joomay Ndongo Faye."
+                description="Voices of a Continent: Rethinking Pan-Africanism for a New Generation — the PAUDC 2026 Civic Panel on 15 December 2026 at Veritas University, Abuja, with Bàbá Ayé, Siphiwe Ka Baleka, Dike Chukwumerije, Prof. Joomay Ndongo Faye and Hauwa Mustapha."
                 canonical="https://www.paudc2026.com/speakers"
             />
             <Navbar />
